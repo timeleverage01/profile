@@ -80,6 +80,33 @@ body {
   margin-bottom: 3rem;
 }
 
+/* 타자 치듯 나타나는 상단 인사말 */
+.typing-greeting {
+  min-height: 1.8rem;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-weight: 600;
+  color: var(--accent-color);
+  letter-spacing: 0.01em;
+}
+
+/* 깜빡이는 타자 커서 */
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-weight: 400;
+  animation: blinkCursor 0.8s steps(1) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
 .avatar {
   width: 112px;
   height: 112px;
@@ -122,6 +149,8 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
+  /* 한 카드를 펼쳤을 때 옆 카드 높이가 같이 늘어나지 않게 합니다 */
+  align-items: start;
 }
 
 .card {
@@ -133,9 +162,24 @@ body {
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+.card:hover,
+.card.is-open {
+  border-color: var(--accent-color);
+}
+
 .card:hover {
   transform: translateY(-4px);
-  border-color: var(--accent-color);
+}
+
+/* 카드 전체 상단을 클릭할 수 있는 버튼 스타일 */
+.card-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .card-icon {
@@ -143,9 +187,41 @@ body {
   margin-bottom: 0.75rem;
 }
 
+.card-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .card h3 {
   font-size: 1.15rem;
-  margin-bottom: 0.5rem;
+}
+
+/* 펼침 상태를 나타내는 화살표 */
+.card-arrow {
+  font-size: 1rem;
+  color: var(--muted-color);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.card.is-open .card-arrow {
+  transform: rotate(180deg);
+  color: var(--accent-color);
+}
+
+/* 기본적으로 숨겨 두고 클릭 시 부드럽게 펼쳐지는 설명 영역 */
+.card-body {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.3s ease;
+}
+
+.card.is-open .card-body {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 0.75rem;
 }
 
 .card p {

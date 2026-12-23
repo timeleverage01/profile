@@ -2,10 +2,11 @@
 const translations = {
   ko: {
     pageTitle: '홍길동 | 자기소개 페이지',
+    greeting: '안녕하세요, 방문해 주셔서 감사합니다! 👋',
     themeDark: '다크 모드',
     themeLight: '라이트 모드',
     name: '홍길동',
-    bio: '컴퓨터공학을 배우며 매일 조금씩 성장하는 신입생입니다.',
+    bio: '기술은 수단, 목적은 가치 전달. 사용자의 입장에서 먼저 고민하는 엔지니어를 꿈꿉니다.',
     interestsTitle: '관심 분야',
     interestWebTitle: '웹 개발',
     interestWebDesc: '누구나 편하게 쓸 수 있는 깔끔한 웹사이트를 만들고 싶습니다.',
@@ -24,10 +25,11 @@ const translations = {
   },
   ja: {
     pageTitle: 'ホン・ギルドン | 自己紹介ページ',
+    greeting: 'こんにちは、よろしくお願いします！ 👋',
     themeDark: 'ダーク',
     themeLight: 'ライト',
     name: 'ホン・ギルドン',
-    bio: 'コンピュータ工学を学ぶ1年生です。',
+    bio: '技術は手段、目的は価値を届けること。ユーザー視点で考えるエンジニアを目指しています。',
     interestsTitle: '興味のある分野',
     interestWebTitle: 'Web開発',
     interestWebDesc: '使いやすいWebサイトを作りたいです。',
@@ -49,10 +51,35 @@ const translations = {
 const langToggleBtn = document.getElementById('lang-toggle');
 const themeToggleBtn = document.getElementById('theme-toggle');
 const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+const cardToggleButtons = document.querySelectorAll('.card-toggle');
+const typingTextElement = document.getElementById('typing-text');
 
 // 현재 선택된 언어와 테마 상태를 기억합니다
 let currentLang = localStorage.getItem('profileLang') || 'ko';
 let currentTheme = localStorage.getItem('profileTheme') || 'light';
+let typingTimerId = null;
+
+// 인사말을 타자 치듯 한 글자씩 출력하는 함수
+function startTypingGreeting(lang) {
+  if (typingTimerId !== null) {
+    clearInterval(typingTimerId);
+  }
+
+  // Array.from을 사용하면 이모지도 깨지지 않고 한 글자씩 안전하게 나뉩니다
+  const characters = Array.from(translations[lang].greeting);
+  let index = 0;
+  typingTextElement.textContent = '';
+
+  typingTimerId = setInterval(() => {
+    typingTextElement.textContent += characters[index];
+    index += 1;
+
+    if (index >= characters.length) {
+      clearInterval(typingTimerId);
+      typingTimerId = null;
+    }
+  }, 90);
+}
 
 // 화면의 모든 텍스트를 선택한 언어로 바꾸는 함수
 function applyLanguage(lang) {
@@ -69,6 +96,7 @@ function applyLanguage(lang) {
   });
 
   updateThemeButtonLabel();
+  startTypingGreeting(lang);
 }
 
 // 다크모드 버튼의 아이콘과 글자를 현재 상태에 맞게 바꾸는 함수
@@ -104,6 +132,17 @@ function setupChecklist() {
   });
 }
 
+// 관심 분야 카드를 클릭하면 설명이 펼쳐지거나 접히게 합니다
+function setupInterestCards() {
+  cardToggleButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.card');
+      const isOpen = card.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+}
+
 // 버튼 클릭 이벤트 연결
 langToggleBtn.addEventListener('click', () => {
   currentLang = currentLang === 'ko' ? 'ja' : 'ko';
@@ -121,3 +160,4 @@ themeToggleBtn.addEventListener('click', () => {
 applyLanguage(currentLang);
 applyTheme(currentTheme);
 setupChecklist();
+setupInterestCards();

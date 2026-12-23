@@ -20,10 +20,14 @@
   <div class="page-wrapper">
     <!-- 상단 프로필 영역 -->
     <header class="profile-header">
+      <!-- 타자 치듯 한 글자씩 나타나는 인사말 -->
+      <p class="typing-greeting" aria-live="polite">
+        <span id="typing-text"></span><span class="typing-cursor" aria-hidden="true">|</span>
+      </p>
       <div class="avatar" role="img" aria-label="프로필 이모지">🧑‍💻</div>
       <h1 data-i18n="name">홍길동</h1>
       <p class="subtitle" data-i18n="bio">
-        컴퓨터공학을 배우며 매일 조금씩 성장하는 신입생입니다.
+        기술은 수단, 목적은 가치 전달. 사용자의 입장에서 먼저 고민하는 엔지니어를 꿈꿉니다.
       </p>
     </header>
 
@@ -33,27 +37,48 @@
         <h2 class="section-title" data-i18n="interestsTitle">관심 분야</h2>
         <div class="card-grid">
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🌐</div>
-            <h3 data-i18n="interestWebTitle">웹 개발</h3>
-            <p data-i18n="interestWebDesc">
-              누구나 편하게 쓸 수 있는 깔끔한 웹사이트를 만들고 싶습니다.
-            </p>
+            <button class="card-toggle" type="button" aria-expanded="false">
+              <div class="card-icon" aria-hidden="true">🌐</div>
+              <div class="card-heading-row">
+                <h3 data-i18n="interestWebTitle">웹 개발</h3>
+                <span class="card-arrow" aria-hidden="true">▾</span>
+              </div>
+            </button>
+            <div class="card-body">
+              <p data-i18n="interestWebDesc">
+                누구나 편하게 쓸 수 있는 깔끔한 웹사이트를 만들고 싶습니다.
+              </p>
+            </div>
           </article>
 
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🤖</div>
-            <h3 data-i18n="interestAiTitle">인공지능</h3>
-            <p data-i18n="interestAiDesc">
-              AI 에이전트를 활용해 일상을 돕는 도구를 탐구하고 있습니다.
-            </p>
+            <button class="card-toggle" type="button" aria-expanded="false">
+              <div class="card-icon" aria-hidden="true">🤖</div>
+              <div class="card-heading-row">
+                <h3 data-i18n="interestAiTitle">인공지능</h3>
+                <span class="card-arrow" aria-hidden="true">▾</span>
+              </div>
+            </button>
+            <div class="card-body">
+              <p data-i18n="interestAiDesc">
+                AI 에이전트를 활용해 일상을 돕는 도구를 탐구하고 있습니다.
+              </p>
+            </div>
           </article>
 
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🎮</div>
-            <h3 data-i18n="interestGameTitle">게임</h3>
-            <p data-i18n="interestGameDesc">
-              재미있는 아이디어가 화면 속에서 움직이는 과정이 흥미롭습니다.
-            </p>
+            <button class="card-toggle" type="button" aria-expanded="false">
+              <div class="card-icon" aria-hidden="true">🎮</div>
+              <div class="card-heading-row">
+                <h3 data-i18n="interestGameTitle">게임</h3>
+                <span class="card-arrow" aria-hidden="true">▾</span>
+              </div>
+            </button>
+            <div class="card-body">
+              <p data-i18n="interestGameDesc">
+                재미있는 아이디어가 화면 속에서 움직이는 과정이 흥미롭습니다.
+              </p>
+            </div>
           </article>
         </div>
       </section>
