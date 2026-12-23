@@ -1,0 +1,248 @@
+/* 기본(라이트 모드) 색상 변수 */
+:root {
+  --bg-color: #f4f7fb;
+  --surface-color: #ffffff;
+  --text-color: #1e293b;
+  --muted-color: #64748b;
+  --border-color: #e2e8f0;
+  --accent-color: #3b82f6;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --avatar-bg: linear-gradient(135deg, #dbeafe, #ede9fe);
+}
+
+/* 다크 모드 색상 변수 */
+[data-theme="dark"] {
+  --bg-color: #0f172a;
+  --surface-color: #1e293b;
+  --text-color: #f1f5f9;
+  --muted-color: #94a3b8;
+  --border-color: #334155;
+  --accent-color: #60a5fa;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --avatar-bg: linear-gradient(135deg, #1d4ed8, #6d28d9);
+}
+
+/* 기본 여백 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Malgun Gothic',
+    'Yu Gothic UI', 'Meiryo', sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+}
+
+/* 오른쪽 위 버튼 바 (화면이 길어져도 항상 오른쪽 위에 깔끔하게 배치됩니다) */
+.top-controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 100;
+}
+
+.control-btn {
+  border: 1px solid var(--border-color);
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.control-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-color);
+}
+
+/* 전체 가운데 정렬 컨테이너 */
+.page-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 5.5rem 1.25rem 3rem;
+}
+
+/* 상단 프로필 영역 */
+.profile-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  background: var(--avatar-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  box-shadow: var(--shadow);
+}
+
+.profile-header h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--muted-color);
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+}
+
+/* 공통 섹션 스타일 */
+.section {
+  margin-bottom: 2.75rem;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--accent-color);
+}
+
+/* 관심 분야 카드 3개 배치 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--muted-color);
+  font-size: 0.95rem;
+  /* 한국어 단어가 중간에 끊기지 않고 자연스럽게 줄바꿈됩니다 */
+  word-break: keep-all;
+}
+
+/* 올해 목표 체크리스트 */
+.checklist {
+  list-style: none;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 0.5rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.checklist li + li {
+  border-top: 1px solid var(--border-color);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 0;
+  cursor: pointer;
+}
+
+.checklist-item input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* 체크된 항목은 흐리게 하고 취소선을 표시합니다 */
+.checklist-item input[type="checkbox"]:checked + span {
+  text-decoration: line-through;
+  color: var(--muted-color);
+}
+
+/* 하단 연락처 영역 */
+.footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--muted-color);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-link {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-color);
+}
+
+.copyright {
+  font-size: 0.85rem;
+}
+
+/* 휴대폰 화면 폭 대응 */
+@media (max-width: 640px) {
+  .top-controls {
+    top: 0.75rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    justify-content: flex-end;
+  }
+
+  .control-btn {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .page-wrapper {
+    padding-top: 4.5rem;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

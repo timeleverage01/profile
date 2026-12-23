@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>홍길동 | 자기소개 페이지</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 오른쪽 위 전환 버튼 영역 -->
+  <div class="top-controls">
+    <button id="lang-toggle" class="control-btn" type="button" aria-label="언어 전환">
+      한국어 / 日本語
+    </button>
+    <button id="theme-toggle" class="control-btn" type="button" aria-label="다크모드 전환">
+      🌙 <span data-i18n="themeDark">다크 모드</span>
+    </button>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- 상단 프로필 영역 -->
+    <header class="profile-header">
+      <div class="avatar" role="img" aria-label="프로필 이모지">🧑‍💻</div>
+      <h1 data-i18n="name">홍길동</h1>
+      <p class="subtitle" data-i18n="bio">
+        컴퓨터공학을 배우며 매일 조금씩 성장하는 신입생입니다.
+      </p>
+    </header>
+
+    <main>
+      <!-- 관심 분야 섹션 -->
+      <section class="section">
+        <h2 class="section-title" data-i18n="interestsTitle">관심 분야</h2>
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🌐</div>
+            <h3 data-i18n="interestWebTitle">웹 개발</h3>
+            <p data-i18n="interestWebDesc">
+              누구나 편하게 쓸 수 있는 깔끔한 웹사이트를 만들고 싶습니다.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🤖</div>
+            <h3 data-i18n="interestAiTitle">인공지능</h3>
+            <p data-i18n="interestAiDesc">
+              AI 에이전트를 활용해 일상을 돕는 도구를 탐구하고 있습니다.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎮</div>
+            <h3 data-i18n="interestGameTitle">게임</h3>
+            <p data-i18n="interestGameDesc">
+              재미있는 아이디어가 화면 속에서 움직이는 과정이 흥미롭습니다.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 올해 목표 섹션 -->
+      <section class="section">
+        <h2 class="section-title" data-i18n="goalsTitle">올해 목표</h2>
+        <ul class="checklist">
+          <li>
+            <label class="checklist-item">
+              <input type="checkbox" data-goal-id="goal-1">
+              <span data-i18n="goal1">HTML, CSS, JavaScript 기초 탄탄하게 익히기</span>
+            </label>
+          </li>
+          <li>
+            <label class="checklist-item">
+              <input type="checkbox" data-goal-id="goal-2">
+              <span data-i18n="goal2">Git과 GitHub 사용법 익혀서 꾸준히 기록하기</span>
+            </label>
+          </li>
+          <li>
+            <label class="checklist-item">
+              <input type="checkbox" data-goal-id="goal-3">
+              <span data-i18n="goal3">나만의 미니 웹 프로젝트 2개 이상 완성하기</span>
+            </label>
+          </li>
+          <li>
+            <label class="checklist-item">
+              <input type="checkbox" data-goal-id="goal-4">
+              <span data-i18n="goal4">JLPT N3 시험에 도전하고 합격하기</span>
+            </label>
+          </li>
+          <li>
+            <label class="checklist-item">
+              <input type="checkbox" data-goal-id="goal-5">
+              <span data-i18n="goal5">전공 공부와 알고리즘 문제 풀이 꾸준히 하기</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 하단 연락처 영역 -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="mailto:kdhong@google.com" class="footer-link">
+          ✉️ <span data-i18n="emailLabel">이메일</span>: kdhong@google.com
+        </a>
+        <a href="https://github.com/timeleverage01" class="footer-link" target="_blank" rel="noopener noreferrer">
+          💻 GitHub: timeleverage01
+        </a>
+      </div>
+      <p class="copyright" data-i18n="footerNote">© 2026 홍길동</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
